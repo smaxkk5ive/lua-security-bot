@@ -1,0 +1,12 @@
+{
+  "name": "lua-security-bot",
+  "version": "2.1.0",
+  "description": "Lua Security whitelisting Discord bot",
+  "main": "start.js",
+  "scripts": { "start": "node start.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "discord.js": "^14.16.3"
+  }
+}
