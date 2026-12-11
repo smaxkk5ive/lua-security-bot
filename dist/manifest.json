@@ -1,0 +1,21 @@
+{
+  "files": {
+    "bot-secure.js": {
+      "hash": "c2c4874585a75e62e5b8ec764967a3dcb24d85c4548cafa908f3e5aedae808de",
+      "size": 36729,
+      "modified": 1796964343732.39
+    },
+    "kingmor-extras.js": {
+      "hash": "c5b1f0c259a916b2bbb37221faaddedadae7aadd66c892caf154167d49fd1d9f",
+      "size": 12424,
+      "modified": 1796963807529.5625
+    },
+    "package.json": {
+      "hash": "e9d1a35406690b86fa30c4f975d9d4ef0ad60c1694d95370846d919a48b30aaa",
+      "size": 288,
+      "modified": 1796963807529.5625
+    }
+  },
+  "generated": 1796964735963,
+  "version": "3.0"
+}
