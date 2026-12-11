@@ -1,0 +1,39 @@
+name: Deploy Web Dashboard to Fly.io
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Fly.io CLI
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy to Fly.io
+        run: |
+          cd web
+          flyctl deploy --remote-only --app ${{ secrets.FLY_APP_NAME }}
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+      - name: Verify deployment
+        run: |
+          URL="https://${{ secrets.FLY_APP_NAME }}.fly.dev"
+          for i in {1..10}; do
+            if curl -sf "$URL/health" | grep -q '"status":"ok"'; then
+              echo "✅ Deployment healthy at $URL"
+              exit 0
+            fi
+            echo "Waiting for deployment... ($i/10)"
+            sleep 10
+          done
+          echo "❌ Deployment health check failed"
+          exit 1
