@@ -1,5 +1,5 @@
 /**
- * VALUTMOR Secure Bootstrapper Generator
+ * Lua Security Secure Bootstrapper Generator
  * Creates a heavily obfuscated, self-defending entry point
  */
 
@@ -227,7 +227,7 @@ ${obfuscatedMain}
 
   createProductionBundle(entryFile, outputDir) {
     const timestamp = Date.now();
-    const bundleName = `valutmor-secure-${timestamp}.js`;
+    const bundleName = `lua-security-${timestamp}.js`;
     const outputPath = path.join(outputDir, bundleName);
     
     // Ensure output directory exists
@@ -261,14 +261,14 @@ ${obfuscatedMain}
 
   generateLauncher(bundleName) {
     return `/**
- * VALUTMOR Production Launcher
+ * Lua Security Production Launcher
  * Validates environment before loading secure bundle
  */
 
 const fs = require('fs');
 const path = require('path');
 
-console.log('🚀 VALUTMOR Secure Launcher v3.0');
+console.log('🚀 LUA SECURITY Secure Launcher v3.0');
 console.log('===================================');
 
 // Environment validation
@@ -307,7 +307,7 @@ require(bundlePath);
 
   generateVerifier(bundleName, manifest) {
     return `/**
- * VALUTMOR Integrity Verifier
+ * Lua Security Integrity Verifier
  * Verifies bundle integrity without executing
  */
 
@@ -315,7 +315,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-console.log('🔍 VALUTMOR Integrity Verification');
+console.log('🔍 LUA SECURITY Integrity Verification');
 console.log('===================================');
 
 const bundlePath = path.join(__dirname, '${bundleName}');

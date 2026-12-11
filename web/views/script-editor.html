@@ -1,0 +1,163 @@
+{{> layout title="{{#if isNew}}New Script{{else}}Edit Script{{/if}} - Lua Security" pageTitle="{{#if isNew}}New Script{{else}}Edit: {{script.name}}{{/if}}" isScripts=true scripts="/js/main.js" content="
+<div class='editor-header'>
+  <div>
+    <h1 style='font-size: 1.5rem; font-weight: 700;'>{{#if isNew}}Create New Script{{else}}Edit Script{{/if}}</h1>
+    <p style='color: var(--text-secondary); margin-top: 4px;'>{{#if isNew}}Configure your script settings and write the Lua code{{else}}Modify your script configuration and code{{/if}}</p>
+  </div>
+  <div class='btn-group'>
+    <a href='/scripts' class='btn btn-secondary'>Cancel</a>
+    <button id='saveScriptBtn' class='btn btn-primary' data-is-new='{{isNew}}' {{#unless isNew}}data-script-id='{{script.id}}'{{/unless}}>
+      <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'>
+        <path d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'></path>
+        <polyline points='17 21 17 13 7 13 7 21'></polyline>
+        <polyline points='7 3 7 8 15 8'></polyline>
+      </svg>
+      {{#if isNew}}Create Script{{else}}Save Changes{{/if}}
+    </button>
+  </div>
+</div>
+
+<form id='scriptForm'>
+  <div class='tabs tab-container' role='tablist'>
+    <button class='tab active' role='tab' data-tab='settings' aria-selected='true'>Settings</button>
+    <button class='tab' role='tab' data-tab='editor' aria-selected='false'>Code Editor</button>
+    <button class='tab' role='tab' data-tab='preview' aria-selected='false'>Preview</button>
+  </div>
+
+  <div class='tab-panel active' data-panel='settings' role='tabpanel'>
+    <div class='card'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'>
+            <circle cx='12' cy='12' r='3'></circle>
+            <path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'></path>
+          </svg>
+          Script Configuration
+        </h3>
+      </div>
+      <div class='card-body'>
+        <div class='form-row'>
+          <div class='form-group'>
+            <label class='form-label' for='scriptName'>Script Name *</label>
+            <input type='text' id='scriptName' name='name' class='form-input' placeholder='Enter script name' value='{{#if script}}{{script.name}}{{/if}}' required>
+          </div>
+          <div class='form-group'>
+            <label class='form-label' for='scriptType'>Type</label>
+            <select id='scriptType' name='type' class='form-select'>
+              <option value='lua' {{#if script}}{{#if (eq script.type 'lua')}}selected{{/if}}{{/if}}>Lua</option>
+              <option value='luau' {{#if script}}{{#if (eq script.type 'luau')}}selected{{/if}}{{/if}}>Luau (Roblox)</option>
+              <option value='custom' {{#if script}}{{#if (eq script.type 'custom')}}selected{{/if}}{{/if}}>Custom</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class='form-group'>
+          <label class='form-label' for='scriptDescription'>Description</label>
+          <textarea id='scriptDescription' name='description' class='form-textarea' rows='3' placeholder='Describe what your script does...'>{{#if script}}{{script.description}}{{/if}}</textarea>
+          <p class='form-help'>This description will be shown on the access panel and script listing.</p>
+        </div>
+        
+        <div class='form-row'>
+          <div class='form-group'>
+            <label class='form-label' for='scriptVersion'>Version</label>
+            <input type='text' id='scriptVersion' name='version' class='form-input' placeholder='1.0.0' value='{{#if script}}{{script.version}}{{else}}1.0.0{{/if}}'>
+          </div>
+          <div class='form-group'>
+            <label class='form-label' for='scriptTags'>Tags (comma separated)</label>
+            <input type='text' id='scriptTags' name='tags' class='form-input' placeholder='game, utility, admin' value='{{#if script}}{{script.tags}}{{/if}}'>
+          </div>
+        </div>
+        
+        <div class='form-group'>
+          <label class='form-label'>Protection Options</label>
+          <div style='display: flex; flex-wrap: wrap; gap: 16px;'>
+            <label class='form-check'>
+              <input type='checkbox' name='obfuscate' class='form-check-input' {{#if script}}{{#if script.obfuscate}}checked{{/if}}{{else}}checked{{/if}}>
+              <span class='form-check-label'>Enable Obfuscation</span>
+            </label>
+            <label class='form-check'>
+              <input type='checkbox' name='hwidLock' class='form-check-input' {{#if script}}{{#if script.hwidLock}}checked{{/if}}{{/if}}>
+              <span class='form-check-label'>HWID Lock</span>
+            </label>
+            <label class='form-check'>
+              <input type='checkbox' name='antiDebug' class='form-check-input' {{#if script}}{{#if script.antiDebug}}checked{{/if}}{{else}}checked{{/if}}>
+              <span class='form-check-label'>Anti-Debug</span>
+            </label>
+            <label class='form-check'>
+              <input type='checkbox' name='antiTamper' class='form-check-input' {{#if script}}{{#if script.antiTamper}}checked{{/if}}{{else}}checked{{/if}}>
+              <span class='form-check-label'>Anti-Tamper</span>
+            </label>
+            <label class='form-check'>
+              <input type='checkbox' name='stringEncryption' class='form-check-input' {{#if script}}{{#if script.stringEncryption}}checked{{/if}}{{else}}checked{{/if}}>
+              <span class='form-check-label'>String Encryption</span>
+            </label>
+            <label class='form-check'>
+              <input type='checkbox' name='controlFlowFlattening' class='form-check-input' {{#if script}}{{#if script.controlFlowFlattening}}checked{{/if}}{{/if}}>
+              <span class='form-check-label'>Control Flow Flattening</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class='form-group'>
+          <label class='form-label' for='scriptExpiry'>Default Key Expiry (days, 0 = lifetime)</label>
+          <input type='number' id='scriptExpiry' name='defaultExpiry' class='form-input' min='0' value='{{#if script}}{{script.defaultExpiry}}{{else}}0{{/if}}'>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class='tab-panel' data-panel='editor' role='tabpanel'>
+    <div class='card editor-container'>
+      <div class='editor-toolbar'>
+        <div class='editor-toolbar-group'>
+          <button type='button' class='editor-btn' data-action='undo' title='Undo (Ctrl+Z)'>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 7v6h6'></path><path d='M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13'></path></svg>
+          </button>
+          <button type='button' class='editor-btn' data-action='redo' title='Redo (Ctrl+Y)'>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 7v6h-6'></path><path d='M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7'></path></svg>
+          </button>
+        </div>
+        <div class='editor-toolbar-group'>
+          <button type='button' class='editor-btn' data-action='format' title='Format Code'>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><line x1='18' y1='20' x2='18' y2='10'></line><line x1='12' y1='20' x2='12' y2='4'></line><line x1='6' y1='20' x2='6' y2='16'></line></svg>
+          </button>
+          <button type='button' class='editor-btn' data-action='minify' title='Minify'>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>
+          </button>
+        </div>
+        <div class='editor-toolbar-group'>
+          <button type='button' class='editor-btn' data-action='obfuscate' title='Obfuscate Code'>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='2' y='3' width='20' height='14' rx='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class='editor-wrapper'>
+        <div class='editor-line-numbers' id='lineNumbers'></div>
+        <textarea id='scriptContent' name='content' class='editor-textarea' spellcheck='false' placeholder='-- Write your Lua code here
+local function greet(name)
+    print("Hello, " .. name .. "!")
+end
+
+greet("Lua Security")'>{{#if script}}{{script.content}}{{/if}}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class='tab-panel' data-panel='preview' role='tabpanel'>
+    <div class='card'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'>
+            <path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'></path>
+            <circle cx='12' cy='12' r='3'></circle>
+          </svg>
+          Code Preview
+        </h3>
+      </div>
+      <div class='card-body'>
+        <div id='previewContent' class='editor-preview'></div>
+      </div>
+    </div>
+  </div>
+</form>
+"}}

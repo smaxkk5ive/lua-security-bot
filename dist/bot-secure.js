@@ -1,5 +1,5 @@
 /**
- * VALUTMOR Bot - Security Hardened Edition
+ * Lua Security Bot - Security Hardened Edition
  * Integrated runtime protection, anti-tamper, and secure communications
  */
 
@@ -673,7 +673,7 @@
     
     try {
       const _0xRES = await axios.post(`${_0xCFG.apiBase}/api/premiumkey/create`, { durationMs: _0xPARSE.ms, amount: _0xAMOUNT, createdBy: interaction.user.id, plan: _0xPLAN }, { headers: _0xHEADERS, timeout: 8000 });
-      const _0xEMBED = new EmbedBuilder().setTitle(`${_0xPLAN === "ultra" ? "⚡" : "👑"} ${_0xPLAN} Key(s)`).setColor(_0xPLAN === "ultra" ? 0xA855F7 : 0xFFD700).setDescription(_0xRES.data.keys.map(k => `\`${k}\``).join("\n")).addFields({ name: "Duration", value: _0xPARSE.label, inline: true }, { name: "Amount", value: String(_0xAMOUNT), inline: true }, { name: "Redeem", value: `${_0xCFG.apiBase}/redeem` }).setFooter({ text: "VALUTMOR" }).setTimestamp();
+      const _0xEMBED = new EmbedBuilder().setTitle(`${_0xPLAN === "ultra" ? "⚡" : "👑"} ${_0xPLAN} Key(s)`).setColor(_0xPLAN === "ultra" ? 0xA855F7 : 0xFFD700).setDescription(_0xRES.data.keys.map(k => `\`${k}\``).join("\n")).addFields({ name: "Duration", value: _0xPARSE.label, inline: true }, { name: "Amount", value: String(_0xAMOUNT), inline: true }, { name: "Redeem", value: `${_0xCFG.apiBase}/redeem` }).setFooter({ text: "Lua Security" }).setTimestamp();
       await interaction.editReply({ embeds: [_0xEMBED] }).catch(() => {});
     } catch (err) {
       await interaction.editReply({ content: "❌ Failed to create keys" }).catch(() => {});
@@ -752,7 +752,7 @@
   }
   
   // ===== START =====
-  _0xN.console.log("🚀 VALUTMOR Secure Bot Starting...");
+  _0xN.console.log("🚀 LUA SECURITY Secure Bot Starting...");
   await _0xINIT_STORE();
   await _0xSTART_BOTS();
   _0xN.console.log(`✅ ${_0xCLIENTS.length} bot(s) running`);

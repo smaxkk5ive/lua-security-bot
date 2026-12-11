@@ -20,7 +20,7 @@ module.exports = function createExtras(ctx) {
   const commands = [
     new SlashCommandBuilder()
       .setName("keypremium")
-      .setDescription("[OWNER ONLY] Create THE LAB Premium key(s) that users redeem on the website")
+      .setDescription("[OWNER ONLY] Create Lua Security Premium key(s) that users redeem on the website")
       .addStringOption(o =>
         o.setName("duration")
           .setDescription("Premium duration, e.g. 7d, 30d, 12h, 1y, lifetime")
@@ -191,7 +191,7 @@ module.exports = function createExtras(ctx) {
         }
 
         const embed = new EmbedBuilder()
-          .setTitle("✦ THE LAB Premium Key(s) Created")
+          .setTitle("✦ Lua Security Premium Key(s) Created")
           .setColor(0xFFD700)
           .setDescription(data.keys.map(k => `\`${k}\``).join("\n"))
           .addFields(
@@ -199,7 +199,7 @@ module.exports = function createExtras(ctx) {
             { name: "🔑 Amount", value: String(data.keys.length), inline: true },
             { name: "🌐 Redeem at", value: `${CONFIG.apiBase}/redeem`, inline: false }
           )
-          .setFooter({ text: "Each key can be redeemed once • THE LAB ✦" })
+          .setFooter({ text: "Each key can be redeemed once • Lua Security ✦" })
           .setTimestamp();
 
         await interaction.editReply({ embeds: [embed] }).catch(() => {});

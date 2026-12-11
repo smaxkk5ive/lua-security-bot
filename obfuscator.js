@@ -1,5 +1,5 @@
 /**
- * VALUTMOR Advanced Obfuscator v3.1 - Non-recursive
+ * Lua Security Advanced Obfuscator v3.1 - Non-recursive
  * Heavy obfuscation without stack overflow
  */
 

@@ -1,12 +1,12 @@
 /**
- * VALUTMOR Production Launcher
+ * Lua Security Production Launcher
  */
 
 const fs = require('fs');
 const path = require('path');
 
 console.log('╔══════════════════════════════════════════════════════════╗');
-console.log('║       VALUTMOR Secure Launcher v3.0                     ║');
+console.log('║       LUA SECURITY Secure Launcher v3.0                 ║');
 console.log('╚══════════════════════════════════════════════════════════╝');
 
 const required = ['BOT_TOKEN', 'API_BASE', 'API_SECRET'];
@@ -28,7 +28,7 @@ console.log('   Platform: ' + process.platform + ' ' + process.arch);
 console.log('   PID: ' + process.pid);
 console.log('');
 
-const bundlePath = path.join(__dirname, 'valutmor-1796964735954.js');
+const bundlePath = path.join(__dirname, 'lua-security-1796966758603.js');
 
 if (!fs.existsSync(bundlePath)) {
   console.error('❌ Bundle not found:', bundlePath);

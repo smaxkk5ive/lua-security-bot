@@ -1,15 +1,15 @@
 /**
- * VALUTMOR Integrity Verifier
+ * Lua Security Integrity Verifier
  */
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-console.log('🔍 VALUTMOR Integrity Verification');
+console.log('🔍 LUA SECURITY Integrity Verification');
 console.log('═══════════════════════════════════');
 
-const bundlePath = path.join(__dirname, 'valutmor-1796964735954.js');
+const bundlePath = path.join(__dirname, 'lua-security-1796966758603.js');
 
 if (!fs.existsSync(bundlePath)) {
   console.error('❌ Bundle not found');
@@ -19,26 +19,26 @@ if (!fs.existsSync(bundlePath)) {
 const content = fs.readFileSync(bundlePath, 'utf8');
 const hash = crypto.createHash('sha256').update(content).digest('hex');
 
-console.log('Bundle: ' + 'valutmor-1796964735954.js');
+console.log('Bundle: ' + 'lua-security-1796966758603.js');
 console.log('SHA256: ' + hash);
 console.log('Size: ' + (content.length / 1024).toFixed(2) + ' KB');
 console.log('');
 
 const manifest = {
   "bot-secure.js": {
-    "hash": "c2c4874585a75e62e5b8ec764967a3dcb24d85c4548cafa908f3e5aedae808de",
-    "size": 36729,
-    "modified": 1796964343732.39
+    "hash": "d500dc1d3543451004c3f9bef7d9617ea7abedcafc1e31248b83e5c050f46b27",
+    "size": 36741,
+    "modified": 1796966703088.3352
   },
   "kingmor-extras.js": {
-    "hash": "c5b1f0c259a916b2bbb37221faaddedadae7aadd66c892caf154167d49fd1d9f",
-    "size": 12424,
-    "modified": 1796963807529.5625
+    "hash": "263609ce9021ce27f44ec2ad987a5fae6a245126ccb2c064176e92f2e7b9ebd2",
+    "size": 12439,
+    "modified": 1796966732120.3345
   },
   "package.json": {
-    "hash": "e9d1a35406690b86fa30c4f975d9d4ef0ad60c1694d95370846d919a48b30aaa",
-    "size": 288,
-    "modified": 1796963807529.5625
+    "hash": "915824733dbd430a8de362bbefac423effd6ab8ccae8481335c01baeb2e491bb",
+    "size": 737,
+    "modified": 1796965880480.3542
   }
 };
 let valid = true;

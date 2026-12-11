@@ -1,5 +1,5 @@
 /**
- * VALUTMOR Secure Build System - Optimized
+ * Lua Security Secure Build System - Optimized
  * Creates production-ready obfuscated bundles
  */
 
@@ -28,12 +28,12 @@ class SecureBuilder {
     const {
       entryFile = 'bot-secure.js',
       outputDir = './dist',
-      bundleName = `valutmor-${Date.now()}.js`,
+      bundleName = `lua-security-${Date.now()}.js`,
       verify = true
     } = options;
 
     console.log('╔══════════════════════════════════════════════════════════╗');
-    console.log('║     VALUTMOR SECURE BUILD SYSTEM v3.0                   ║');
+    console.log('║     LUA SECURITY SECURE BUILD SYSTEM v3.0               ║');
     console.log('╚══════════════════════════════════════════════════════════╝');
     console.log('');
 
@@ -111,7 +111,7 @@ class SecureBuilder {
 
   buildPayload(sourceCode, manifest, entryFile) {
     return `
-// ===== VALUTMOR SECURE PAYLOAD =====
+// ===== LUA SECURITY SECURE PAYLOAD =====
 // Entry: ${entryFile}
 // Built: ${new Date().toISOString()}
 
@@ -172,14 +172,14 @@ ${this.generateSelfDestruct()}
 
   generateSupportFiles(outputDir, bundleName, manifest) {
     const launchCode = `/**
- * VALUTMOR Production Launcher
+ * Lua Security Production Launcher
  */
 
 const fs = require('fs');
 const path = require('path');
 
 console.log('╔══════════════════════════════════════════════════════════╗');
-console.log('║       VALUTMOR Secure Launcher v3.0                     ║');
+console.log('║       LUA SECURITY Secure Launcher v3.0                 ║');
 console.log('╚══════════════════════════════════════════════════════════╝');
 
 const required = ['BOT_TOKEN', 'API_BASE', 'API_SECRET'];
@@ -216,14 +216,14 @@ require(bundlePath);
     fs.writeFileSync(path.join(outputDir, 'launch.js'), launchCode);
 
     const verifyCode = `/**
- * VALUTMOR Integrity Verifier
+ * Lua Security Integrity Verifier
  */
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-console.log('🔍 VALUTMOR Integrity Verification');
+console.log('🔍 LUA SECURITY Integrity Verification');
 console.log('═══════════════════════════════════');
 
 const bundlePath = path.join(__dirname, '${bundleName}');
